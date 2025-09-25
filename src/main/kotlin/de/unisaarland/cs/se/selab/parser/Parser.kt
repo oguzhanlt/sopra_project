@@ -162,7 +162,16 @@ class Parser {
             val tile = tileMap.getTileById(cityExp.location) ?: return Result.failure(
                 ValidationException("CityExpansionIncident ${cityExp.id} references invalid tile ID.")
             )
+            // Check that expanding to VILLAGE won't violate adjacency rules
             val neighbourTiles = tileMap.getAdjacentTiles(tile)
+            if (neighbourTiles.any { it.type == TileType.FOREST }) {
+                return Result.failure(
+                    ValidationException(
+                        "CityExpansionIncident ${cityExp.id} would create a VILLAGE adjacent to " +
+                            "FOREST," + " violating adjacency rules."
+                    )
+                )
+            }
             if (neighbourTiles.none { it.type == TileType.VILLAGE }) {
                 if (neighbourTiles.none { it.id in tickLocation.values }) {
                     return Result.failure(
