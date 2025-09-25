@@ -8,19 +8,19 @@ import kotlin.test.Test
 import kotlin.test.assertTrue
 
 class ParserTesting {
- /*   @Test
-    fun testParseMapWithExampleMap() {
+    @Test
+    fun testParserWithSimpleConfigs() {
         val mapJsonPath = "src/systemtest/resources/example/map.json"
-        val farmJsonPath = "src/systemtest/resources/example/farms.json"
-        val scenarioJsonPath = "src/systemtest/resources/example/scenario.json"
+        val farmJsonPath = "src/systemtest/resources/example/farms_simple.json"
+        val scenarioJsonPath = "src/systemtest/resources/example/scenario_empty.json"
 
         val parser = Parser()
         val result = parser.parse(mapJsonPath, farmJsonPath, scenarioJsonPath)
         assertTrue(result.isSuccess, "Parsing failed: ${result.exceptionOrNull()?.message ?: "unknown error"}")
     }
-*/
+
     @Test
-    fun testParseMapWithInvalidFarm() {
+    fun testParseWithInvalidFarm() {
         val mapJsonPath = "src/systemtest/resources/example/map.json"
         val farmJsonPath1 = "src/systemtest/resources/example/invalid_farm_jsons/invalid_farms_1.json"
         val farmJsonPath2 = "src/systemtest/resources/example/invalid_farm_jsons/invalid_farms_2.json"
