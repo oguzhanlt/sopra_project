@@ -12,11 +12,16 @@ class BeeHappyIncident(
     val tileIdsInRadius: List<Int>,
     val effect: Int
 ) : Incident {
+
+    /** Constants used in cloud operations */
+    companion object {
+        private const val HUNDRED = 100.0
+    }
+
     /** Execute the incident on the given TileMap */
     override fun execute(map: TileMap) {
         // get all the Meadow tiles in tileIdsInRadius
         val meadowTiles = tileIdsInRadius.mapNotNull { map.getTileById(it) }
-            .filter { it.type == TileType.MEADOW }
         // Collect all plantable tiles (FIELD or PLANTATION) within radius 2 of each meadow
         val plantableTilesInRadius2 = meadowTiles
             .flatMap { meadow ->
@@ -31,7 +36,7 @@ class BeeHappyIncident(
             .filter { it.plant?.isBlooming(tick) == true } // skipped the step to check if the tile is in growing state
         // 4) Append this incident's effect to each blooming plant
         for (tile in bloomingPlantables) {
-            tile.plant?.pollinatedEffects?.add(effect.toDouble())
+            tile.plant?.pollinatedEffects?.add(effect.toDouble() / HUNDRED)
         }
         // 5) Log the incident
         Logger.logIncident(

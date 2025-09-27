@@ -155,7 +155,6 @@ class HarvestCalculator(private var tilemap: TileMap) {
             val plant = (plantable.plant ?: error("null assertion message")) as PlantationPlant
             plant.harvestEstimate =
                 (plant.harvestEstimate * plant.plantType.mowingPenalty).let { floor(it).toInt() }
-            Logger.logHarvestEstimateChanged(plantable.id, plant.harvestEstimate, plant.plantType)
         }
     }
 
@@ -171,7 +170,6 @@ class HarvestCalculator(private var tilemap: TileMap) {
             // Apply cutting penalty and round down to the nearest integer
             plant.harvestEstimate =
                 (plant.harvestEstimate * plant.plantType.cuttingPenalty).let { floor(it).toInt() }
-            Logger.logHarvestEstimateChanged(plantable.id, plant.harvestEstimate, plant.plantType)
         }
     }
 
@@ -187,7 +185,6 @@ class HarvestCalculator(private var tilemap: TileMap) {
             val fieldPlantType = plant.plantType
             plant.harvestEstimate =
                 (plant.harvestEstimate * fieldPlantType.weedingPenalty).let { floor(it).toInt() }
-            Logger.logHarvestEstimateChanged(plantable.id, plant.harvestEstimate, plant.plantType)
         }
     }
 
@@ -243,7 +240,6 @@ class HarvestCalculator(private var tilemap: TileMap) {
                 val newEstimate = plant.harvestEstimate * factor.pow(steps)
                 plant.harvestEstimate =
                     newEstimate.coerceAtLeast(0.0).let { floor(it).toInt() }
-                Logger.logHarvestEstimateChanged(plantable.id, plant.harvestEstimate, plant.plantType)
             }
         }
     }
@@ -270,7 +266,6 @@ class HarvestCalculator(private var tilemap: TileMap) {
                         plant.harvestEstimate -
                             reduction
                         ).coerceAtLeast(0.0).let { floor(it).toInt() }
-                Logger.logHarvestEstimateChanged(plantable.id, plant.harvestEstimate, plant.plantType)
             }
         }
     }
@@ -290,7 +285,6 @@ class HarvestCalculator(private var tilemap: TileMap) {
                 val newEstimate = plant.harvestEstimate * penalty.pow(deficit)
                 plant.harvestEstimate =
                     newEstimate.coerceAtLeast(0.0).let { floor(it).toInt() }
-                Logger.logHarvestEstimateChanged(plantable.id, plant.harvestEstimate, plant.plantType)
             }
         }
     }
@@ -302,7 +296,7 @@ class HarvestCalculator(private var tilemap: TileMap) {
     private fun checkAndApplyPollinationEffects(plantable: Plantable) {
         val plant = plantable.plant ?: return
         for (effect in plant.pollinatedEffects) {
-            plant.harvestEstimate = (plant.harvestEstimate * effect).let { floor(it).toInt() }
+            plant.harvestEstimate = (plant.harvestEstimate * (effect / Constants.HUNDRED)).let { floor(it).toInt() }
         }
     }
 
@@ -313,7 +307,7 @@ class HarvestCalculator(private var tilemap: TileMap) {
     private fun checkAndApplyAnimalEffects(plantable: Plantable) {
         val plant = plantable.plant ?: return
         for (effect in plant.animalEffects) {
-            plant.harvestEstimate = (plant.harvestEstimate * effect).let { floor(it).toInt() }
+            plant.harvestEstimate = (plant.harvestEstimate * (effect / Constants.HUNDRED)).let { floor(it).toInt() }
         }
     }
 

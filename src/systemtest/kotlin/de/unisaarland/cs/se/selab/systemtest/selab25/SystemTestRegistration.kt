@@ -1,6 +1,7 @@
 package de.unisaarland.cs.se.selab.systemtest.selab25
 
 import de.unisaarland.cs.se.selab.systemtest.selab25.againstMutants.OneCloudMovementRainBefore5K
+import de.unisaarland.cs.se.selab.systemtest.selab25.againstMutants.SowingPlansCanHaveFieldsNotOwnedByFarm
 import de.unisaarland.cs.se.selab.systemtest.selab25.againstMutants.SowingPlansCantHaveFieldsNotOwnedByFarm
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.CloudMergeTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.CloudMergeTest2
@@ -9,14 +10,15 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.CloudUnionBasic
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.ExampleSystemTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.OneCloudMovement
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.OneCloudMovementOther
-import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.OneFarmOneHarvestingOnly
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.OneFarmOneSowingOnly
-import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.ReducingMoistureFiftySevenTicksPassed
-import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.ReducingMoistureShouldLogZero
-import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.SowingPlansCanHaveFieldsNotOwnedByFarm
+import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.ReducingMoistureTest
+import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.SpamCloudIncident
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.SystemTestFarmHandlerSowing
-import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.SystemTestForParsing
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.SystemTestForParsingMaxTickZero
+import de.unisaarland.cs.se.selab.systemtest.selab25.passingtests.OneFarmOneHarvestingOnly
+import de.unisaarland.cs.se.selab.systemtest.selab25.passingtests.ReducingMoistureFiftySevenTicksPassed
+import de.unisaarland.cs.se.selab.systemtest.selab25.passingtests.ReducingMoistureShouldLogZero
+import de.unisaarland.cs.se.selab.systemtest.selab25.passingtests.SystemTestForParsing
 /**
  * Used for test registration
  */
@@ -45,6 +47,8 @@ object SystemTestRegistration {
         testSuite.registerTest(OneCloudMovement())
         testSuite.registerTest(OneCloudMovementOther())
         testSuite.registerTest(CloudUnionBasic())
+        testSuite.registerTest(SpamCloudIncident())
+        testSuite.registerTest(ReducingMoistureTest())
     }
 
     /**
@@ -54,7 +58,8 @@ object SystemTestRegistration {
      * Everything after 'Simulation start' works correctly
      */
     fun registerSystemTestsMutantValidation(testSuite: SELab25TestSuite) {
-        testSuite.registerTest(SowingPlansCantHaveFieldsNotOwnedByFarm())
+        testSuite.registerTest(SowingPlansCanHaveFieldsNotOwnedByFarm())
+        testSuite.registerTest(SpamCloudIncident())
     }
 
     /**
@@ -62,7 +67,7 @@ object SystemTestRegistration {
      * from the 'Simulation start' log onwards
      */
     fun registerSystemTestsMutantSimulation(testSuite: SELab25TestSuite) {
-        testSuite.registerTest(SowingPlansCantHaveFieldsNotOwnedByFarm())
+        testSuite.registerTest(SowingPlansCanHaveFieldsNotOwnedByFarm())
         testSuite.registerTest(OneCloudMovementRainBefore5K())
     }
 }
