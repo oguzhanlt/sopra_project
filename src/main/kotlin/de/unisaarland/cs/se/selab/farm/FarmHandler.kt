@@ -264,6 +264,7 @@ class FarmHandler(
     ) {
         if (currentTick == 0 || yearTick == TICK_TO_RESET_HARVEST_ESTIMATE) {
             for (plantation in plantations) {
+                if (plantation.state == PlantableState.DEAD) continue
                 val plant = (plantation.plant ?: error("null assertion message")) as PlantationPlant
                 plant.harvestEstimate = plant.plantType.initialHarvestEstimate
             }
@@ -513,7 +514,7 @@ class FarmHandler(
         currentTick: Int,
         yearTick: Int
     ): MutableList<Plantable> {
-        val filteredOnes = plantables.toMutableList()
+        val filteredOnes = mutableListOf<Plantable>()
         for (plantable in plantables) {
             if (actionType in plantable.getRequiredActions(currentTick, yearTick)) {
                 filteredOnes.add(plantable)
