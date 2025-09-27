@@ -181,6 +181,9 @@ class FarmHandler(
         currentTick: Int,
         yearTick: Int
     ) {
+        if (actionType !in machine.actions) return
+        if (!machine.isAvailable()) return
+
         val requiringPlantables = requiringPlantablesFor(
             machine = machine,
             actionType = actionType,
@@ -410,27 +413,27 @@ class FarmHandler(
     ) {
         val plantableIds = plantables.map { it.id }
         for (plantableId in plantableIds) {
-            val plantable = tilemap.getTileById(plantableId) as? Plantable ?: continue
-            val plant = plantable.plant
-            val machine =
-                if (!plantable.operatedOnCurrentTick && plant != null) {
-                    getSuitableMachinesOrdered(action, machines, plant.plantType).firstOrNull()
-                } else { null }
+            val plantable = tilemap.getTileById(plantableId) as? Plantable
+            val plant = plantable?.plant
+            val machine = plant?.let {
+                getSuitableMachinesOrdered(action, machines, it.plantType).firstOrNull()
+            }
+            if (helper(plantable) && machine != null) {
+                val compatibleIds = plantables
+                    .filter { it.plant?.plantType == plant.plantType }
+                    .map { it.id }
+                    .toMutableList()
 
-            if (machine == null || plant == null) continue
-
-            machineController.runMachine(
-                machine,
-                tilemap,
-                plantableIds.toMutableList(),
-                action,
-                plant.plantType,
-                farmsteadIds,
-                currentTick,
-                yearTick,
-                null
-            )
+                machineController.runMachine(
+                    machine, tilemap, compatibleIds, action,
+                    plant.plantType, farmsteadIds, currentTick, yearTick, null
+                )
+            }
         }
+    }
+
+    private fun helper(plantable: Plantable?): Boolean {
+        return plantable != null && !plantable.operatedOnCurrentTick
     }
 
     /*
@@ -469,7 +472,7 @@ class FarmHandler(
         return null
     }
     */
-    /**
+/**
      * Gets a list of suitable plantables that can be planted with a specific plant type, ordered by ascending ID.
      *
      * @param plantables The list of plantables to filter.
@@ -497,7 +500,7 @@ class FarmHandler(
         )
     }
 
-    /** Filters plantables that require a specific action (e.g., sowing) at the current tick.
+/** Filters plantables that require a specific action (e.g., sowing) at the current tick.
      *
      * @param plantables The list of plantables to filter.
      * @param currentTick The current tick in the game.
@@ -519,7 +522,7 @@ class FarmHandler(
         return filteredOnes
     }
 
-    /** Filters plantables that can accommodate a specific plant type.
+/** Filters plantables that can accommodate a specific plant type.
      *
      * @param plantType The type of plant to be planted.
      * @param plantables The list of plantables to filter.
@@ -532,7 +535,7 @@ class FarmHandler(
         return plantables.filter { it.possiblePlantTypes.contains(plantType) }.toMutableList()
     }
 
-    /** Sorts plantables by their ascending ID.
+/** Sorts plantables by their ascending ID.
      *
      * @param plantables The list of plantables to sort.
      * @return A list of plantables sorted by their ascending ID.
@@ -544,7 +547,7 @@ class FarmHandler(
             .toMutableList()
     }
 
-    /** Gets a list of suitable machines that can perform a specific action on
+/** Gets a list of suitable machines that can perform a specific action on
      * a given plant type, ordered by duration and ascending ID.
      *
      * @param action The type of action to be performed (e.g., SOWING, HARVESTING).
@@ -569,7 +572,7 @@ class FarmHandler(
         )
     }
 
-    /** Filters machines that are available and can perform a specific action.
+/** Filters machines that are available and can perform a specific action.
      *
      * @param action The type of action to be performed (e.g., SOWING, HARVESTING).
      * @param machines The list of machines to filter.
@@ -582,7 +585,7 @@ class FarmHandler(
         return machines.filter { it.isAvailable() && action in it.actions }.toMutableList()
     }
 
-    /** Filters machines that can work with a specific plant type.
+/** Filters machines that can work with a specific plant type.
      *
      * @param plantType The type of plant to be planted.
      * @param machines The list of machines to filter.
@@ -595,7 +598,7 @@ class FarmHandler(
         return machines.filter { plantType in it.plants }.toMutableList()
     }
 
-    /** Sorts machines by their duration and ascending ID.
+/** Sorts machines by their duration and ascending ID.
      *
      * @param machines The list of machines to sort.
      * @return A list of machines sorted by their duration and ascending ID.
