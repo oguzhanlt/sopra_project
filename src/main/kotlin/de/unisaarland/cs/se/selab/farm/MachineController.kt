@@ -56,8 +56,14 @@ class MachineController {
         // Start with the first reachable tile
         val first = plantables.removeFirst()
         moveMachineTo(machine, first)
+
+        if (actiontype == ActionType.CUTTING) { // Special case for cutting as it doesn't care about the plant type
+            doAction(machine, actiontype, first.plant?.plantType ?: plantType, first, currentTick, yearTick, sowingPlan)
+        } else {
+            doAction(machine, actiontype, plantType, first, currentTick, yearTick, sowingPlan)
+        }
         plantablesVisited.add(first.id)
-        doAction(machine, actiontype, plantType, first, currentTick, yearTick, sowingPlan)
+        //    doAction(machine, actiontype, plantType, first, currentTick, yearTick, sowingPlan)
 
         // Continue while the machine can act and there are reachable targets nearby
         while (canContinue(machine) && plantables.isNotEmpty()) {
@@ -70,8 +76,21 @@ class MachineController {
                 ?: break
 
             moveMachineTo(machine, nextTile)
+            if (actiontype == ActionType.CUTTING) {
+                doAction(
+                    machine,
+                    actiontype,
+                    nextTile.plant?.plantType ?: plantType,
+                    nextTile,
+                    currentTick,
+                    yearTick,
+                    sowingPlan
+                )
+            } else {
+                doAction(machine, actiontype, plantType, nextTile, currentTick, yearTick, sowingPlan)
+            }
             plantablesVisited.add(nextTile.id)
-            doAction(machine, actiontype, plantType, nextTile, currentTick, yearTick, sowingPlan)
+            //  doAction(machine, actiontype, plantType, nextTile, currentTick, yearTick, sowingPlan)
 
             // Remove it from remaining list
             plantables.removeIf { it.id == nextTile.id }
@@ -107,10 +126,9 @@ class MachineController {
     }
 
     // Plantation-only
-    private fun doCutting(machine: Machine, plantable: Plantable, currentTick: Int) {
+    private fun doCutting(machine: Machine, plantable: Plantable) {
         val plant = plantable.plant as? PlantationPlant ?: return
         plant.alreadyCut = true
-        plant.cutAtTick = currentTick
         markOperated(plantable)
         machine.logAction(ActionType.CUTTING, plantable)
     }
@@ -169,7 +187,10 @@ class MachineController {
             plantable.plant = null
             plantable.state = PlantableState.FALLOW
             plantable.fallowForTicks = Constants.FALLOW_DURATION
+        } else {
+            (plant as PlantationPlant).alreadyCut = false
         }
+
         plantable.harvestedAtYearTick = yearTick
         machine.isCarryingHarvest = true
 
@@ -203,7 +224,7 @@ class MachineController {
         when (action) {
             ActionType.SOWING -> doSowing(machine, plantType, plantable, yearTick, sowingPlan)
             ActionType.HARVESTING -> doHarvesting(machine, plantable, yearTick)
-            ActionType.CUTTING -> doCutting(machine, plantable, currentTick)
+            ActionType.CUTTING -> doCutting(machine, plantable)
             ActionType.IRRIGATING -> doIrrigating(machine, plantable)
             ActionType.WEEDING -> doWeeding(machine, plantable, currentTick)
             ActionType.MOWING -> doMowing(machine, plantable)
