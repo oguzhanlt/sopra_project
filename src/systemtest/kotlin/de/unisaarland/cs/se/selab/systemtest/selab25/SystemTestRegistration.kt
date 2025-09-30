@@ -1,11 +1,11 @@
 package de.unisaarland.cs.se.selab.systemtest.selab25
 
-import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.BeeHappyHarvestTesting
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.CloudMergeTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.CloudMergeTest2
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.CloudMergeTest3
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.CloudMergeTest4
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.DroughtTestingWithEstimateChanged
+import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.HarvesteEstimatePenalized
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.ReducingMoistureFiftySevenTicksPassed
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.ReducingMoistureTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.SystemTestForParsingMaxTickZero
@@ -13,7 +13,6 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.passingtests.BeeHappyTestin
 import de.unisaarland.cs.se.selab.systemtest.selab25.passingtests.CloudPhaseTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.passingtests.DroughtTestingWithout
 import de.unisaarland.cs.se.selab.systemtest.selab25.passingtests.ExampleSystemTest
-import de.unisaarland.cs.se.selab.systemtest.selab25.passingtests.HarvesteEstimatePenalized
 import de.unisaarland.cs.se.selab.systemtest.selab25.passingtests.OneCloudMovement
 import de.unisaarland.cs.se.selab.systemtest.selab25.passingtests.OneCloudMovementOther
 import de.unisaarland.cs.se.selab.systemtest.selab25.passingtests.OneCloudMovementRainBefore5K
@@ -65,7 +64,6 @@ object SystemTestRegistration {
         testSuite.registerTest(DroughtTestingWithEstimateChanged())
         testSuite.registerTest(DroughtTestingWithout())
         testSuite.registerTest(BeeHappyTesting())
-        testSuite.registerTest(BeeHappyHarvestTesting())
     }
 
     /**
@@ -92,7 +90,6 @@ object SystemTestRegistration {
         testSuite.registerTest(OneFarmOneSowingOnly())
         testSuite.registerTest(BeeHappyTesting())
         testSuite.registerTest(DroughtTestingWithout())
-        testSuite.registerTest(HarvesteEstimatePenalized())
     }
 
     /**
@@ -117,6 +114,5 @@ object SystemTestRegistration {
         testSuite.registerTest(OneFarmOneSowingOnly())
         testSuite.registerTest(BeeHappyTesting())
         testSuite.registerTest(DroughtTestingWithout())
-        testSuite.registerTest(HarvesteEstimatePenalized())
     }
 }

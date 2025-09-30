@@ -23,14 +23,17 @@
         },
         "farmsteads": {
           "type": "array",
+          "uniqueItems": true,
           "items": {
             "type": "integer",
             "minimum": 0,
-            "maximum": 2147483647
+            "maximum": 2147483647,
+            "minItems": 1
           }
         },
         "fields": {
           "type": "array",
+          "uniqueItems": true,
           "items": {
             "type": "integer",
             "minimum": 0,
@@ -39,6 +42,7 @@
         },
         "plantations": {
           "type": "array",
+          "uniqueItems": true,
           "items": {
             "type": "integer",
             "minimum": 0,

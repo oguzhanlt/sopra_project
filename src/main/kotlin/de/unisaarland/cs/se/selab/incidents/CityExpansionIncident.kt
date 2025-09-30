@@ -1,5 +1,4 @@
 package de.unisaarland.cs.se.selab.incidents
-import de.unisaarland.cs.se.selab.CloudHandler
 import de.unisaarland.cs.se.selab.Logger
 import de.unisaarland.cs.se.selab.map.Tile
 import de.unisaarland.cs.se.selab.map.TileMap
@@ -9,8 +8,7 @@ import de.unisaarland.cs.se.selab.map.TileType
 class CityExpansionIncident(
     override val id: Int,
     override val tick: Int,
-    val location: Int,
-    val cloudHandler: CloudHandler
+    val location: Int
 ) : Incident {
     /** Execute the incident on the given TileMap */
     override fun execute(map: TileMap, yearTick: Int) {
@@ -29,8 +27,6 @@ class CityExpansionIncident(
         // Update both indices in TileMap
         map.idToTile[newVillageTile.id] = newVillageTile
         map.coordinateToTile[newVillageTile.coordinates] = newVillageTile
-
-        cloudHandler.isCloudInVillage()
 
         // Log the incident
         Logger.logIncident(id, "CITY_EXPANSION", listOf(location))
