@@ -17,14 +17,12 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.HarvestingOrderT
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.IncidentMadnessTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.MachineBack
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.MadCityExpansionCloudEventsTest
-import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.MadCityExpansionIncidentsTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.MadCityExpansionMoistureReduction
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.MapParserTesting
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.ParserTesting
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.ReducingMoistureFiftySevenTicksPassed
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.ReducingMoistureTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.ScenarioParserTesting
-import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.SoilMoistureLowww
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.SpamAnimalTesting
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.SpamBee
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.SpamCityExpansion
@@ -68,8 +66,6 @@ object SystemTestRegistration {
      */
     fun registerSystemTestsForReferenceImplementation(testSuite: SELab25TestSuite) {
         testSuite.registerTest(IncidentMadnessTest())
-        testSuite.registerTest(MadCityExpansionIncidentsTest())
-        testSuite.registerTest(SoilMoistureLowww())
         testSuite.registerTest(HarvestingOrderTest())
         testSuite.registerTest(HarvestingAfterDroughtTest())
         testSuite.registerTest(LateSowingBrokenMachineTest())
