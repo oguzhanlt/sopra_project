@@ -5,7 +5,6 @@ import de.unisaarland.cs.se.selab.map.Plantable
 import de.unisaarland.cs.se.selab.map.PlantableState
 import de.unisaarland.cs.se.selab.map.TileMap
 import de.unisaarland.cs.se.selab.map.TileType
-import de.unisaarland.cs.se.selab.plant.PlantationPlant
 
 /** An incident representing the drought */
 class DroughtIncident(
@@ -31,8 +30,6 @@ class DroughtIncident(
                 TileType.PLANTATION -> {
                     plantable.moisture = 0
                     if (plantable.plant != null) {
-                        val plant = (plantable.plant ?: error("null assertion message")) as PlantationPlant
-                        plant.harvestEstimate = 0
                         plantable.state = PlantableState.DEAD
                     }
                     affectedIds += plantable.id
@@ -45,7 +42,7 @@ class DroughtIncident(
     }
 
     private fun setFallowIfGrowing(plantable: Plantable) {
-        if (plantable.state != PlantableState.GROWING) {
+        if (plantable.state == PlantableState.GROWING) {
             plantable.state = PlantableState.FALLOW
             plantable.fallowForTicks = Constants.FALLOW_DURATION
         }
