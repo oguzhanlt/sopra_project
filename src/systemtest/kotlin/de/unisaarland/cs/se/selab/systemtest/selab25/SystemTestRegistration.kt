@@ -8,8 +8,11 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.DroughtMutantCat
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.DroughtTestingWithEstimateChanged
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.FarmActionsAndCloudsTesting
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.FarmParserTesting
+import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.HarvestingAfterDroughtTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.HarvestingBees
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.MachineBack
+import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.MadCityExpansionCloudEventsTest
+import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.MadCityExpansionMoistureReduction
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.MapParserTesting
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.ParserTesting
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.ReducingMoistureFiftySevenTicksPassed
@@ -18,8 +21,10 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.ScenarioParserTe
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.SpamAnimalTesting
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.SpamBee
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.SpamCityExpansion
+import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.SpamPotato
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.SpamWheat
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.SystemTestForParsingMaxTickZero
+import de.unisaarland.cs.se.selab.systemtest.selab25.invalidmaptests.InvalidFarmsteadAdjoinsFieldTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.passingtests.BeeHappyHarvestTesting
 import de.unisaarland.cs.se.selab.systemtest.selab25.passingtests.BeeHappyTesting
 import de.unisaarland.cs.se.selab.systemtest.selab25.passingtests.CloudPhaseTest
@@ -52,7 +57,11 @@ object SystemTestRegistration {
      * the same as their reference implementation)
      */
     fun registerSystemTestsForReferenceImplementation(testSuite: SELab25TestSuite) {
+        testSuite.registerTest(HarvestingAfterDroughtTest())
         testSuite.registerTest(LateSowingBrokenMachineTest())
+        testSuite.registerTest(InvalidFarmsteadAdjoinsFieldTest())
+        testSuite.registerTest(MadCityExpansionMoistureReduction())
+        testSuite.registerTest(MadCityExpansionCloudEventsTest())
         testSuite.registerTest(SystemTestFarmHandlerSowing())
         testSuite.registerTest(SystemTestForParsing())
         testSuite.registerTest(ExampleSystemTest())
@@ -93,6 +102,7 @@ object SystemTestRegistration {
         testSuite.registerTest(BrokenMachine())
         testSuite.registerTest(MachineBack())
         testSuite.registerTest(HarvestingBees())
+        testSuite.registerTest(SpamPotato())
     }
 
     /**
@@ -115,7 +125,6 @@ object SystemTestRegistration {
         testSuite.registerTest(DroughtMutantCatcher())
         testSuite.registerTest(FarmActionsAndCloudsTesting())
         testSuite.registerTest(SpamWheat())
-        testSuite.registerTest(SpamBee())
         testSuite.registerTest(LateSowingBrokenMachineTest())
     }
 
@@ -137,7 +146,6 @@ object SystemTestRegistration {
         testSuite.registerTest(DroughtMutantCatcher())
         testSuite.registerTest(FarmActionsAndCloudsTesting())
         testSuite.registerTest(SpamWheat())
-        testSuite.registerTest(SpamBee())
         testSuite.registerTest(LateSowingBrokenMachineTest())
     }
 }
