@@ -4,6 +4,8 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.BeeHappyPumpkin
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.BrokenMachine
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.CloudCreationCity
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.CloudMergeTest
+import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.CloudOnVillage
+import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.CloudStack
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.DroughtBeeHappyTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.DroughtMutantCatcher
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.DroughtTestingWithEstimateChanged
@@ -11,8 +13,10 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.FarmActionsAndCl
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.FarmParserTesting
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.HarvestingAfterDroughtTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.HarvestingBees
+import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.HarvestingOrderTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.MachineBack
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.MadCityExpansionCloudEventsTest
+import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.MadCityExpansionIncidentsTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.MadCityExpansionMoistureReduction
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.MapParserTesting
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.ParserTesting
@@ -46,6 +50,11 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.passingtests.SpamHarvesting
 import de.unisaarland.cs.se.selab.systemtest.selab25.passingtests.SystemTestFarmHandlerSowing
 import de.unisaarland.cs.se.selab.systemtest.selab25.passingtests.SystemTestForParsing
 import de.unisaarland.cs.se.selab.systemtest.selab25.passingtests.ValidateForestVillage
+import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.SoilMoistureLowww
+import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.IncidentMadnessTest
+import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.SpamPotato2
+import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.SpamPotato3
+
 /**
  * Used for test registration
  */
@@ -58,6 +67,10 @@ object SystemTestRegistration {
      * the same as their reference implementation)
      */
     fun registerSystemTestsForReferenceImplementation(testSuite: SELab25TestSuite) {
+        testSuite.registerTest(IncidentMadnessTest())
+        testSuite.registerTest(MadCityExpansionIncidentsTest())
+        testSuite.registerTest(SoilMoistureLowww())
+        testSuite.registerTest(HarvestingOrderTest())
         testSuite.registerTest(HarvestingAfterDroughtTest())
         testSuite.registerTest(LateSowingBrokenMachineTest())
         testSuite.registerTest(InvalidFarmsteadAdjoinsFieldTest())
@@ -104,6 +117,9 @@ object SystemTestRegistration {
         testSuite.registerTest(MachineBack())
         testSuite.registerTest(HarvestingBees())
         testSuite.registerTest(SpamPotato())
+        testSuite.registerTest(SpamPotato2())
+        testSuite.registerTest(SpamPotato3())
+        testSuite.registerTest(CloudStack())
         testSuite.registerTest(CloudCreationCity())
     }
 
@@ -129,6 +145,7 @@ object SystemTestRegistration {
         testSuite.registerTest(SpamWheat())
         testSuite.registerTest(LateSowingBrokenMachineTest())
         testSuite.registerTest(HarvestingBees())
+        testSuite.registerTest(CloudOnVillage())
     }
 
     /**
@@ -151,5 +168,6 @@ object SystemTestRegistration {
         testSuite.registerTest(SpamWheat())
         testSuite.registerTest(LateSowingBrokenMachineTest())
         testSuite.registerTest(HarvestingBees())
+        testSuite.registerTest(CloudOnVillage())
     }
 }
