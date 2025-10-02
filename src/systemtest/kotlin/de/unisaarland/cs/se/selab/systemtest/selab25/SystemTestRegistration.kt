@@ -2,6 +2,7 @@ package de.unisaarland.cs.se.selab.systemtest.selab25
 
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.BeeHappyPumpkin
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.BrokenMachine
+import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.CloudCreationCity
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.CloudMergeTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.CloudStack
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.DroughtBeeHappyTest
@@ -50,6 +51,9 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.passingtests.SystemTestForP
 import de.unisaarland.cs.se.selab.systemtest.selab25.passingtests.ValidateForestVillage
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.SoilMoistureLowww
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.IncidentMadnessTest
+import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.SpamPotato2
+import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.SpamPotato3
+
 /**
  * Used for test registration
  */
@@ -112,7 +116,10 @@ object SystemTestRegistration {
         testSuite.registerTest(MachineBack())
         testSuite.registerTest(HarvestingBees())
         testSuite.registerTest(SpamPotato())
+        testSuite.registerTest(SpamPotato2())
+        testSuite.registerTest(SpamPotato3())
         testSuite.registerTest(CloudStack())
+        testSuite.registerTest(CloudCreationCity())
     }
 
     /**
