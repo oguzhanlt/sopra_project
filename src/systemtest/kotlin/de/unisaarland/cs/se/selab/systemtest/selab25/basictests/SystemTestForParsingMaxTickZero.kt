@@ -13,11 +13,11 @@ class SystemTestForParsingMaxTickZero : ExampleSystemTestExtension() {
         " and run without errors with maxTicks set to 0."
 
     // Paths are relative from the `src/systemtest/resources` directory.
-    override val farms = "example/farms_simple.json"
+    override val farms = "example/sontest/farms_simple.json"
     val farmConfig = "farms_simple.json"
     override val scenario = "example/scenario_empty.json"
     val scenarioConfig = "scenario_empty.json"
-    override val map = "example/map.json"
+    override val map = "example/sontest/map.json"
     val mapConfig = "map.json"
 
     override val logLevel = "DEBUG"
