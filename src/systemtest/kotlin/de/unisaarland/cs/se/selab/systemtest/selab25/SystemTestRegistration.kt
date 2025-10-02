@@ -4,6 +4,7 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.BeeHappyPumpkin
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.BrokenMachine
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.CloudCreationCity
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.CloudMergeTest
+import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.CloudOnVillage
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.CloudStack
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.DroughtBeeHappyTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.DroughtMutantCatcher
@@ -144,6 +145,7 @@ object SystemTestRegistration {
         testSuite.registerTest(SpamWheat())
         testSuite.registerTest(LateSowingBrokenMachineTest())
         testSuite.registerTest(HarvestingBees())
+        testSuite.registerTest(CloudOnVillage())
     }
 
     /**
@@ -166,5 +168,6 @@ object SystemTestRegistration {
         testSuite.registerTest(SpamWheat())
         testSuite.registerTest(LateSowingBrokenMachineTest())
         testSuite.registerTest(HarvestingBees())
+        testSuite.registerTest(CloudOnVillage())
     }
 }

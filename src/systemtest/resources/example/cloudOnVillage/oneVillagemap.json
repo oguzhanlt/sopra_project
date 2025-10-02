@@ -1,0 +1,14 @@
+{
+  "tiles": [
+    { "id": 16, "coordinates": { "x": 4,  "y": 4 },  "category": "VILLAGE" },
+    {
+      "id": 15,
+      "coordinates": { "x": 3, "y": 3 },
+      "category": "FARMSTEAD",
+      "farm": 0,
+      "shed": true,
+      "airflow": false
+    },
+    { "id": 9,  "coordinates": { "x": 0,  "y": 0 },  "category": "FIELD",      "airflow": false, "farm": 0, "capacity": 8000, "possiblePlants": ["POTATO","OAT"] }
+  ]
+}
