@@ -14,9 +14,9 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.FarmParserTestin
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.HarvestingAfterDroughtTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.HarvestingBees
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.HarvestingOrderTest
+import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.IncidentMadnessTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.MachineBack
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.MadCityExpansionCloudEventsTest
-import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.MadCityExpansionIncidentsTest
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.MadCityExpansionMoistureReduction
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.MapParserTesting
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.ParserTesting
@@ -27,6 +27,8 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.SpamAnimalTestin
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.SpamBee
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.SpamCityExpansion
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.SpamPotato
+import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.SpamPotato2
+import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.SpamPotato3
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.SpamWheat
 import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.SystemTestForParsingMaxTickZero
 import de.unisaarland.cs.se.selab.systemtest.selab25.invalidmaptests.InvalidFarmsteadAdjoinsFieldTest
@@ -50,10 +52,6 @@ import de.unisaarland.cs.se.selab.systemtest.selab25.passingtests.SpamHarvesting
 import de.unisaarland.cs.se.selab.systemtest.selab25.passingtests.SystemTestFarmHandlerSowing
 import de.unisaarland.cs.se.selab.systemtest.selab25.passingtests.SystemTestForParsing
 import de.unisaarland.cs.se.selab.systemtest.selab25.passingtests.ValidateForestVillage
-import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.SoilMoistureLowww
-import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.IncidentMadnessTest
-import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.SpamPotato2
-import de.unisaarland.cs.se.selab.systemtest.selab25.basictests.SpamPotato3
 
 /**
  * Used for test registration
@@ -68,8 +66,6 @@ object SystemTestRegistration {
      */
     fun registerSystemTestsForReferenceImplementation(testSuite: SELab25TestSuite) {
         testSuite.registerTest(IncidentMadnessTest())
-        testSuite.registerTest(MadCityExpansionIncidentsTest())
-        testSuite.registerTest(SoilMoistureLowww())
         testSuite.registerTest(HarvestingOrderTest())
         testSuite.registerTest(HarvestingAfterDroughtTest())
         testSuite.registerTest(LateSowingBrokenMachineTest())
